@@ -1,0 +1,96 @@
+<div class="login-page">
+  <header class="brand">
+    <div class="brand-mark">AFVS</div>
+    <p class="brand-sub">Timbrador de Personas</p>
+  </header>
+
+  <section class="login-card card">
+    <h2>Iniciar sesión</h2>
+    <p class="muted">Acceda con sus credenciales para registrar marcaciones.</p>
+    <p class="hint-cred">Credenciales de prueba: <strong>admin</strong> / <strong>admin</strong></p>
+
+    <form (ngSubmit)="ingresar()" class="login-form">
+      <div class="campo">
+        <label for="usuario">Usuario</label>
+        <input
+          id="usuario"
+          name="usuario"
+          type="text"
+          [(ngModel)]="username"
+          autocomplete="username"
+          placeholder="admin"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="clave">Contraseña</label>
+        <input
+          id="clave"
+          name="clave"
+          type="password"
+          [(ngModel)]="password"
+          autocomplete="current-password"
+          placeholder="••••••"
+        />
+      </div>
+
+      @if (error()) {
+        <div class="chip-error">{{ error() }}</div>
+      }
+
+      <button type="submit" class="btn btn-primary btn-block" [disabled]="cargando()">
+        {{ cargando() ? 'Ingresando…' : 'Ingresar' }}
+      </button>
+    </form>
+  </section>
+
+  <section class="publicas">
+    <h3>Personas registradas (marcaciones de hoy)</h3>
+    <p class="muted">Información pública del registro de marcaciones.</p>
+
+    @if (cargandoPublicas()) {
+      <p class="muted">Cargando personas…</p>
+    } @else if (personasPublicas().length === 0) {
+      <p class="muted">No hay personas registradas.</p>
+    } @else {
+      <div class="tabla-wrap">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Cargo</th>
+              <th class="text-right">N.º marcaciones</th>
+              <th>Último tipo</th>
+              <th>Última marcación</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of personasPublicas(); track p.id) {
+              <tr>
+                <td>{{ p.nombre }}</td>
+                <td>{{ p.cargo }}</td>
+                <td class="text-right">{{ p.totalMarcaciones }}</td>
+                <td>
+                  @if (p.ultimoTipo === 'Entrada') {
+                    <span class="badge badge-entrada">Entrada</span>
+                  } @else if (p.ultimoTipo === 'Salida') {
+                    <span class="badge badge-salida">Salida</span>
+                  } @else {
+                    <span class="badge badge-neutro">Sin marcar</span>
+                  }
+                </td>
+                <td>
+                  @if (p.ultimaMarcacion) {
+                    {{ p.ultimaMarcacion | date: 'shortTime' }}
+                  } @else {
+                    <span class="muted">—</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</div>

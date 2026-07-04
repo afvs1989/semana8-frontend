@@ -1,0 +1,231 @@
+/* ===== Tema azul AFVS ===== */
+:root {
+  --azul-900: #0d47a1;
+  --azul-800: #1565c0;
+  --azul-700: #1976d2;
+  --azul-600: #1e88e5;
+  --azul-100: #e3f2fd;
+  --azul-50: #f4f8fe;
+
+  --gris-borde: #d7e0ea;
+  --gris-texto: #37474f;
+  --gris-suave: #6b7c8a;
+
+  --rojo: #c62828;
+  --verde: #2e7d32;
+
+  --sombra: 0 6px 24px rgba(21, 101, 192, 0.12);
+  --sombra-sm: 0 2px 8px rgba(21, 101, 192, 0.08);
+  --radio: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--gris-texto);
+  background: linear-gradient(160deg, var(--azul-50) 0%, #eef4fb 100%);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--azul-900);
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+/* ===== Botones ===== */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease, box-shadow 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--azul-800);
+  color: #fff;
+  box-shadow: var(--sombra-sm);
+}
+
+.btn-primary:hover {
+  background: var(--azul-900);
+}
+
+.btn-primary:disabled {
+  background: #9db8d6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: var(--azul-800);
+  border: 1.5px solid var(--azul-700);
+}
+
+.btn-secondary:hover {
+  background: var(--azul-100);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--azul-800);
+  padding: 0.4rem 0.75rem;
+}
+
+.btn-ghost:hover {
+  background: var(--azul-100);
+}
+
+.btn-danger-outline {
+  background: #fff;
+  color: var(--rojo);
+  border: 1.5px solid #e0a1a1;
+}
+
+.btn-danger-outline:hover {
+  background: #fdeaea;
+}
+
+/* ===== Inputs ===== */
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gris-suave);
+  margin-bottom: 0.35rem;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid var(--gris-borde);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: var(--gris-texto);
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--azul-700);
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.15);
+}
+
+/* ===== Tablas ===== */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: var(--sombra-sm);
+}
+
+.tabla thead th {
+  background: var(--azul-800);
+  color: #fff;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tabla tbody td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--gris-borde);
+  font-size: 0.92rem;
+}
+
+.tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabla tbody tr:nth-child(even) {
+  background: var(--azul-50);
+}
+
+.tabla tbody tr:hover {
+  background: var(--azul-100);
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* ===== Tarjetas ===== */
+.card {
+  background: #fff;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 1.75rem;
+}
+
+.chip-error {
+  background: #fdeaea;
+  color: var(--rojo);
+  border: 1px solid #f2c4c4;
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.muted {
+  color: var(--gris-suave);
+  font-size: 0.9rem;
+}
+
+/* ===== Badges de marcación ===== */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.badge-entrada {
+  background: #e8f5e9;
+  color: var(--verde);
+  border: 1px solid #b6dbb9;
+}
+
+.badge-salida {
+  background: #fdeaea;
+  color: var(--rojo);
+  border: 1px solid #f2c4c4;
+}
+
+.badge-neutro {
+  background: #eceff1;
+  color: var(--gris-suave);
+  border: 1px solid var(--gris-borde);
+}

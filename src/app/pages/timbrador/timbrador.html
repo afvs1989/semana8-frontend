@@ -1,0 +1,146 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-brand">
+      <span class="topbar-mark">AFVS</span>
+      <span class="topbar-title">Timbrador</span>
+    </div>
+    <div class="topbar-user">
+      <span class="usuario">{{ username() }}</span>
+      <button class="btn btn-danger-outline" (click)="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  </div>
+</header>
+
+<main class="contenido">
+  <!-- ===== Agregar persona ===== -->
+  <section class="card">
+    <h2>Agregar persona</h2>
+    <p class="muted">Registre a una persona para poder marcar sus entradas y salidas.</p>
+
+    <form (ngSubmit)="agregar()" class="form-persona">
+      <div class="campo">
+        <label for="documento">Documento</label>
+        <input id="documento" name="documento" type="text" [(ngModel)]="documento" placeholder="12345678" />
+      </div>
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" [(ngModel)]="nombre" placeholder="Nombre completo" />
+      </div>
+      <div class="campo">
+        <label for="cargo">Cargo</label>
+        <input id="cargo" name="cargo" type="text" [(ngModel)]="cargo" placeholder="Cargo" />
+      </div>
+      <div class="campo campo-boton">
+        <button type="submit" class="btn btn-primary" [disabled]="guardando()">
+          {{ guardando() ? 'Agregando…' : 'Agregar' }}
+        </button>
+      </div>
+    </form>
+
+    @if (errorForm()) {
+      <div class="chip-error mt">{{ errorForm() }}</div>
+    }
+    @if (exito()) {
+      <div class="chip-exito mt">{{ exito() }}</div>
+    }
+  </section>
+
+  <!-- ===== Listado de personas ===== -->
+  <section class="card mt-lg">
+    <div class="card-head">
+      <h2>Personas</h2>
+      <button class="btn btn-ghost" type="button" (click)="cargarPersonas()">Actualizar</button>
+    </div>
+
+    @if (cargando()) {
+      <p class="muted">Cargando personas…</p>
+    } @else if (personas().length === 0) {
+      <p class="muted">Aún no hay personas registradas. Agregue una arriba.</p>
+    } @else {
+      <div class="lista-personas">
+        @for (p of personas(); track p.id) {
+          <article class="persona" [class.dentro]="estaDentro(p)" [class.fuera]="!estaDentro(p)">
+            <div class="persona-info">
+              <div class="persona-nombre">
+                <strong>{{ p.nombre }}</strong>
+                @if (estaDentro(p)) {
+                  <span class="estado estado-dentro">Dentro</span>
+                } @else {
+                  <span class="estado estado-fuera">Fuera</span>
+                }
+              </div>
+              <div class="persona-cargo muted">{{ p.cargo }} · Doc. {{ p.documento }}</div>
+              <div class="persona-meta">
+                <span>
+                  Último:
+                  @if (p.ultimoTipo === 'Entrada') {
+                    <span class="badge badge-entrada">Entrada</span>
+                  } @else if (p.ultimoTipo === 'Salida') {
+                    <span class="badge badge-salida">Salida</span>
+                  } @else {
+                    <span class="badge badge-neutro">Sin marcar</span>
+                  }
+                </span>
+                <span class="meta-sep">·</span>
+                <span>
+                  @if (p.ultimaMarcacion) {
+                    {{ p.ultimaMarcacion | date: 'short' }}
+                  } @else {
+                    —
+                  }
+                </span>
+                <span class="meta-sep">·</span>
+                <span>{{ p.totalMarcaciones }} marcaciones</span>
+              </div>
+            </div>
+
+            <div class="persona-acciones">
+              <button
+                class="btn btn-timbrar"
+                type="button"
+                (click)="timbrar(p)"
+                [disabled]="timbrandoId() === p.id"
+              >
+                {{ timbrandoId() === p.id ? 'Timbrando…' : 'TIMBRAR' }}
+              </button>
+              <button class="btn btn-ghost" type="button" (click)="toggleHistorial(p.id)">
+                {{ expandida() === p.id ? 'Ocultar historial' : 'Ver historial' }}
+              </button>
+            </div>
+
+            @if (expandida() === p.id) {
+              <div class="historial">
+                @if (p.marcaciones.length === 0) {
+                  <p class="muted">Sin marcaciones registradas.</p>
+                } @else {
+                  <table class="tabla">
+                    <thead>
+                      <tr>
+                        <th>Tipo</th>
+                        <th>Fecha y hora</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (m of p.marcaciones; track m.id) {
+                        <tr>
+                          <td>
+                            @if (m.tipo === 'Entrada') {
+                              <span class="badge badge-entrada">Entrada</span>
+                            } @else {
+                              <span class="badge badge-salida">Salida</span>
+                            }
+                          </td>
+                          <td>{{ m.fechaHora | date: 'short' }}</td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                }
+              </div>
+            }
+          </article>
+        }
+      </div>
+    }
+  </section>
+</main>

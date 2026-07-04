@@ -1,0 +1,222 @@
+.topbar {
+  background: var(--azul-800);
+  color: #fff;
+  box-shadow: var(--sombra);
+}
+
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.topbar-mark {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: 1.25rem;
+}
+
+.topbar-title {
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.usuario {
+  font-weight: 500;
+  opacity: 0.95;
+}
+
+.contenido {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.mt {
+  margin-top: 1rem;
+}
+
+.mt-lg {
+  margin-top: 1.5rem;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+/* ===== Formulario agregar persona ===== */
+.form-persona {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr auto;
+  gap: 1rem;
+  align-items: end;
+  margin-top: 1.25rem;
+}
+
+.campo-boton {
+  align-self: end;
+}
+
+.campo-boton .btn {
+  width: 100%;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .form-persona {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chip-exito {
+  background: #e8f5e9;
+  color: var(--verde);
+  border: 1px solid #b6dbb9;
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ===== Lista de personas ===== */
+.lista-personas {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.persona {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  padding: 1.1rem 1.25rem;
+  border: 1.5px solid var(--gris-borde);
+  border-left-width: 6px;
+  border-radius: var(--radio);
+  background: #fff;
+  transition: box-shadow 0.15s ease;
+}
+
+.persona:hover {
+  box-shadow: var(--sombra-sm);
+}
+
+.persona.dentro {
+  border-left-color: var(--verde);
+}
+
+.persona.fuera {
+  border-left-color: var(--gris-suave);
+}
+
+.persona-nombre {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.persona-nombre strong {
+  font-size: 1.1rem;
+  color: var(--azul-900);
+}
+
+.estado {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+
+.estado-dentro {
+  background: var(--verde);
+  color: #fff;
+}
+
+.estado-fuera {
+  background: #eceff1;
+  color: var(--gris-suave);
+}
+
+.persona-cargo {
+  margin-top: 0.2rem;
+}
+
+.persona-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  color: var(--gris-texto);
+}
+
+.meta-sep {
+  color: var(--gris-borde);
+}
+
+.persona-acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  min-width: 170px;
+}
+
+.btn-timbrar {
+  background: var(--azul-700);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 0.9rem 1.5rem;
+  box-shadow: var(--sombra-sm);
+}
+
+.btn-timbrar:hover {
+  background: var(--azul-900);
+}
+
+.btn-timbrar:disabled {
+  background: #9db8d6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.historial {
+  grid-column: 1 / -1;
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1.5px solid var(--gris-borde);
+}
+
+@media (max-width: 640px) {
+  .persona {
+    grid-template-columns: 1fr;
+  }
+  .persona-acciones {
+    min-width: 0;
+  }
+}
